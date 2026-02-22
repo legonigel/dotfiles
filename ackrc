@@ -2,7 +2,6 @@
 --ignore-dir=vendor
 --ignore-dir=node_modules
 --ignore-dir=tmp
---ignore-dir=.bundle
 --ignore-dir=build
 
 --ignore-file=is:tags

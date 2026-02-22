@@ -76,15 +76,9 @@ CDPATH=.:${CDPATH}
 ## General development configurations
 ###########################################################
 
-if [ `which rbenv 2> /dev/null` ]; then
-  eval "$(rbenv init -)"
-fi
-
 if [ -f ~/.nvm/nvm.sh ]; then
   . ~/.nvm/nvm.sh
 fi
-
-export RBXOPT=-X19
 
 ############################################################
 ## Terminal behavior
@@ -119,32 +113,6 @@ else
   }
 fi
 
-if [ `which rbenv 2> /dev/null` ]; then
-  function ruby_prompt {
-    echo $(rbenv version-name)
-  }
-elif [ `which ruby 2> /dev/null` ]; then
-  function ruby_prompt {
-    echo $(ruby --version | cut -d' ' -f2)
-  }
-else
-  function ruby_prompt {
-    echo ""
-  }
-fi
-
-if [ `which rbenv-gemset 2> /dev/null` ]; then
-  function gemset_prompt {
-    local gemset=$(rbenv gemset active 2> /dev/null)
-    if [ $gemset ]; then
-      echo " ${gemset}"
-    fi
-  }
-else
-  function gemset_prompt {
-    echo ""
-  }
-fi
 
 normal_color=$'\033[00m'
 red_color=$'\033[41m'
@@ -228,13 +196,6 @@ if [[ "$USER" == '' ]]; then
   USER=$USERNAME
 fi
 
-############################################################
-## Ruby Performance Boost (see https://gist.github.com/1688857)
-############################################################
-
-export RUBY_GC_MALLOC_LIMIT=60000000
-# export RUBY_FREE_MIN=200000 # Ruby <= 2.0
-export RUBY_GC_HEAP_FREE_SLOTS=200000 # Ruby >= 2.1
 
 ############################################################
 ## Django bash completions
