@@ -19,8 +19,6 @@
 *.pl    diff=perl
 *.py    diff=python
 *.md    diff=markdown
-*.rb    diff=ruby
-*.rake  diff=ruby
 *.rs    diff=rust
 *.lisp  diff=lisp
 *.el    diff=lisp

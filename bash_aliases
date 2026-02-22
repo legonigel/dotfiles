@@ -167,101 +167,6 @@ alias showdeskicons="defaults write com.apple.finder CreateDesktop -bool true &&
 alias hidedeskicons="defaults write com.apple.finder CreateDesktop -bool false && killall Finder"
 
 ############################################################
-## Ruby
-############################################################
-
-alias rtags="ctags -e -R app lib vendor tasks"
-
-function gemdir {
-  echo `gem env gemdir`
-}
-
-function gemfind {
-  local gems=`gemdir`/gems
-  echo `ls $gems | grep -i $1 | sort | tail -1`
-}
-
-# Use: gemcd <name>, cd's into your gems directory
-# that best matches the name provided.
-function gemcd {
-  cd `gemdir`/gems/`gemfind $1`
-}
-
-# Use: gemdoc <gem name>, opens the rdoc of the gem
-# that best matches the name provided.
-function gemdoc {
-  open `gemdir`/doc/`gemfind $1`/rdoc/index.html
-}
-
-alias rhash="rbenv rehash"
-
-############################################################
-## Bundler
-############################################################
-function ignore_vendor_ruby {
-  grep -q 'vendor/ruby' .gitignore > /dev/null
-  if [[ $? -ne 0 ]]; then
-    echo -e "\nvendor/ruby" >> .gitignore
-  fi
-}
-
-alias b="bundle"
-alias bi="b install --path vendor"
-alias bil="bi --local"
-alias bu="b update"
-alias be="b exec"
-alias binit="bi && bundle package"
-
-############################################################
-## Middleman
-############################################################
-alias m="be middleman"
-
-############################################################
-## Heroku
-############################################################
-
-function heroku_command {
-  if [ -z "$*" ]; then
-    echo "run console"
-  else
-    echo "$*"
-  fi
-}
-
-function hstaging {
-  heroku `heroku_command $*` --remote staging
-}
-
-function hproduction {
-  heroku `heroku_command $*` --remote production
-}
-
-############################################################
-## Rails
-############################################################
-
-alias tl="tail -f log/development.log"
-
-# Rails 2
-alias ss="script/server"
-alias sg="script/generate"
-alias sc="script/console"
-
-# Rails 3
-alias sr="script/rails"
-alias src="sr console"
-
-# Rails 3 or 4
-function r {
-  if [ -e "script/rails" ]; then
-    script/rails $*
-  else
-    rails $* # Assumes rbenv-binstubs
-  fi
-}
-
-############################################################
 ## MongoDB
 ############################################################
 alias repair-mongo="rm /usr/local/var/mongodb/mongod.lock && mongod --repair"
@@ -320,12 +225,6 @@ alias whichlinux='uname -a; cat /etc/*release; cat /etc/issue'
 alias myip="dig +short myip.opendns.com @resolver1.opendns.com"
 
 alias settings="XDG_CURRENT_DESKTOP=Unity unity-control-center"
-
-function serve {
-  local port=$1
-  : ${port:=3000}
-  ruby -rwebrick -e"s = WEBrick::HTTPServer.new(:Port => $port, :DocumentRoot => Dir.pwd, :MimeTypes => WEBrick::HTTPUtils::load_mime_types('/etc/apache2/mime.types')); trap(%q(INT)) { s.shutdown }; s.start"
-}
 
 function eachd {
   for dir in *; do
